@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPulse | Personal Finance & Expense Management</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <div class="bg-animation">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-chart-line"></i></div>
+      <span>FinPulse</span>
+    </div>
+    <div style="display:flex; gap:12px;">
+      <a href="#features" class="btn btn-outline">Explore Features</a>
+      <button onclick="switchTab('register')" class="btn btn-primary">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <div class="badge"><i class="fa-solid fa-sparkles"></i> Smart Wealth & Expense Intelligence</div>
+      <h1>Master Every Rupee with <span>Real-Time Visual Clarity.</span></h1>
+      <p>
+        Track income, categorize daily spending, set monthly budget guardrails, and export instant financial reports—all inside one sleek, animated workspace.
+      </p>
+
+      <!-- Curated High-Res Finance Imagery -->
+      <div class="visual-showcase">
+        <div class="showcase-card">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Financial Analytics" />
+          <div class="showcase-label"><i class="fa-solid fa-chart-pie" style="color:#ff2e7e;"></i> Live Spending Analytics</div>
+        </div>
+        <div class="showcase-card">
+          <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=700&q=80" alt="Savings Growth" />
+          <div class="showcase-label"><i class="fa-solid fa-piggy-bank" style="color:#10b981;"></i> Smart Budget Goals</div>
+        </div>
+        <div class="showcase-card">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=700&q=80" alt="Digital Payments" />
+          <div class="showcase-label"><i class="fa-solid fa-wallet" style="color:#06b6d4;"></i> Instant Ledger Tracking</div>
+        </div>
+        <div class="showcase-card">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Financial Reports" />
+          <div class="showcase-label"><i class="fa-solid fa-file-csv" style="color:#a855f7;"></i> One-Click CSV Reports</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authentication Card -->
+    <div class="glass auth-box">
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</div>
+        <div class="auth-tab" id="tab-register" onclick="switchTab('register')">Create Account</div>
+      </div>
+
+      <div id="auth-alert" style="display:none; padding:10px 14px; border-radius:10px; margin-bottom:14px; font-size:0.88rem;"></div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">
+          <i class="fa-solid fa-right-to-bracket"></i> Access Dashboard
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" style="display:none;">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" class="form-control" placeholder="Twinkle Sharma" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="reg-email" class="form-control" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" class="form-control" placeholder="Create a strong password" required />
+        </div>
+        <div class="form-group">
+          <label>Initial Monthly Budget (₹)</label>
+          <input type="number" id="reg-budget" class="form-control" value="50000" min="100" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">
+          <i class="fa-solid fa-user-plus"></i> Launch My Workspace
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Feature Cards with Photography -->
+  <section id="features" class="features-section">
+    <div class="features-grid">
+      <div class="glass feature-card">
+        <img class="feature-img" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" alt="Expense Categorization" />
+        <div class="feature-body">
+          <h3>Multi-Category Ledger</h3>
+          <p>Log, edit, and filter transactions across 10 curated categories including Salary, Food, Travel, Investments, and Rent.</p>
+        </div>
+      </div>
+      <div class="glass feature-card">
+        <img class="feature-img" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80" alt="Interactive Charts" />
+        <div class="feature-body">
+          <h3>Interactive Visual Charts</h3>
+          <p>Understand your spending patterns at a glance with dynamic doughnut breakdowns and income-vs-expense trend bars.</p>
+        </div>
+      </div>
+      <div class="glass feature-card">
+        <img class="feature-img" src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80" alt="Budget Guardrails" />
+        <div class="feature-body">
+          <h3>Monthly Budget Guardrails</h3>
+          <p>Set a custom monthly budget cap and watch live utilization bars alert you before overspending happens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

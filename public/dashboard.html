@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | FinPulse Finance Manager</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="bg-animation">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-chart-line"></i></div>
+      <span>FinPulse</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <button onclick="exportCSV()" class="btn btn-outline"><i class="fa-solid fa-download"></i> Export Report (CSV)</button>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img id="user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User" style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid var(--primary);" />
+        <span id="user-name" style="font-weight:600;">User</span>
+      </div>
+      <button onclick="logout()" class="btn btn-primary" style="padding:9px 16px;"><i class="fa-solid fa-power-off"></i></button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <!-- Banner with Financial Artwork -->
+    <div class="glass dash-banner">
+      <img class="dash-banner-bg" src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1400&q=80" alt="Finance Banner" />
+      <div class="dash-banner-content">
+        <h2 style="font-size:1.75rem; margin-bottom:6px;">Financial Command Center</h2>
+        <p style="color:var(--text-muted);">Track cash flow, monitor monthly budget limits, and analyze category trends in real time.</p>
+      </div>
+      <div class="dash-banner-content" style="display:flex; gap:12px; align-items:center;">
+        <div>
+          <label style="font-size:0.78rem; color:var(--text-muted); display:block; margin-bottom:4px;">Monthly Budget Limit (₹)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="number" id="budget-input" class="form-control" style="width:140px; padding:9px 12px;" />
+            <button onclick="updateBudget()" class="btn btn-primary" style="padding:9px 16px;">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <div class="kpi-grid">
+      <div class="glass kpi-card">
+        <div class="kpi-header">
+          <span>Net Balance</span>
+          <div class="kpi-icon" style="background:rgba(139,92,246,0.2); color:#a78bfa;"><i class="fa-solid fa-scale-balanced"></i></div>
+        </div>
+        <div class="kpi-value" id="kpi-balance">₹0</div>
+      </div>
+
+      <div class="glass kpi-card">
+        <div class="kpi-header">
+          <span>Total Income</span>
+          <div class="kpi-icon" style="background:rgba(16,185,129,0.2); color:#34d399;"><i class="fa-solid fa-arrow-trend-up"></i></div>
+        </div>
+        <div class="kpi-value" style="color:#34d399;" id="kpi-income">₹0</div>
+      </div>
+
+      <div class="glass kpi-card">
+        <div class="kpi-header">
+          <span>Total Expenses</span>
+          <div class="kpi-icon" style="background:rgba(239,68,68,0.2); color:#f87171;"><i class="fa-solid fa-arrow-trend-down"></i></div>
+        </div>
+        <div class="kpi-value" style="color:#f87171;" id="kpi-expense">₹0</div>
+      </div>
+
+      <div class="glass kpi-card">
+        <div class="kpi-header">
+          <span>Budget Used</span>
+          <div class="kpi-icon" style="background:rgba(255,46,126,0.2); color:#ff2e7e;"><i class="fa-solid fa-gauge-high"></i></div>
+        </div>
+        <div class="kpi-value" id="kpi-budget-pct">0%</div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-fill" id="budget-bar" style="width:0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Section: Add Transaction + Live Charts -->
+    <div class="main-grid">
+      <!-- Add Transaction Form -->
+      <div class="glass panel">
+        <div class="panel-title">
+          <span><i class="fa-solid fa-circle-plus" style="color:var(--primary); margin-right:8px;"></i>Record Transaction</span>
+        </div>
+        <form id="tx-form">
+          <div class="form-group">
+            <label>Title / Description</label>
+            <input type="text" id="tx-title" class="form-control" placeholder="e.g., Monthly Salary, Coffee, Rent" required />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label>Amount (₹)</label>
+              <input type="number" id="tx-amount" class="form-control" placeholder="1500" min="1" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label>Type</label>
+              <select id="tx-type" class="form-control">
+                <option value="expense">Expense (-)</option>
+                <option value="income">Income (+)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="tx-category" class="form-control">
+                <option value="Food & Dining">Food & Dining</option>
+                <option value="Rent & Utilities">Rent & Utilities</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Travel">Travel</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Salary">Salary</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Investments">Investments</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="tx-date" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Notes (Optional)</label>
+            <input type="text" id="tx-notes" class="form-control" placeholder="Additional details..." />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i class="fa-solid fa-plus"></i> Add Transaction
+          </button>
+        </form>
+      </div>
+
+      <!-- Analytics Charts -->
+      <div class="charts-grid">
+        <div class="glass panel">
+          <div class="panel-title">Expense Breakdown by Category</div>
+          <div style="height:270px; display:grid; place-items:center;">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+        <div class="glass panel">
+          <div class="panel-title">Income vs Expense Overview</div>
+          <div style="height:270px; display:grid; place-items:center;">
+            <canvas id="cashflowChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transaction History & Filterable Reports -->
+    <div class="glass panel">
+      <div class="panel-title">
+        <span><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent-cyan); margin-right:8px;"></i>Transaction History</span>
+      </div>
+      <div class="table-controls">
+        <input type="text" id="search-input" class="form-control" style="max-width:260px;" placeholder="Search by title or notes..." oninput="renderTransactions()" />
+        <select id="filter-type" class="form-control" style="max-width:160px;" onchange="renderTransactions()">
+          <option value="all">All Types</option>
+          <option value="income">Income Only</option>
+          <option value="expense">Expense Only</option>
+        </select>
+        <select id="filter-category" class="form-control" style="max-width:190px;" onchange="renderTransactions()">
+          <option value="all">All Categories</option>
+          <option value="Food & Dining">Food & Dining</option>
+          <option value="Rent & Utilities">Rent & Utilities</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Travel">Travel</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Health">Health</option>
+          <option value="Salary">Salary</option>
+          <option value="Freelance">Freelance</option>
+          <option value="Investments">Investments</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tx-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Transaction Modal -->
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="glass modal-card">
+      <div class="panel-title">
+        <span>Edit Transaction</span>
+        <button onclick="closeEditModal()" class="action-btn" style="color:#fff;"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id" />
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="edit-title" class="form-control" required />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" id="edit-amount" class="form-control" step="0.01" required />
+          </div>
+          <div class="form-group">
+            <label>Type</label>
+            <select id="edit-type" class="form-control">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="edit-category" class="form-control">
+              <option value="Food & Dining">Food & Dining</option>
+              <option value="Rent & Utilities">Rent & Utilities</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Travel">Travel</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Health">Health</option>
+              <option value="Salary">Salary</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Investments">Investments</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="edit-date" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <input type="text" id="edit-notes" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Update Transaction</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
